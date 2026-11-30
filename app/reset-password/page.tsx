@@ -53,7 +53,7 @@ export default function ResetPasswordPage() {
     <p className="eyebrow">SECURE ACCOUNT RECOVERY</p>
     <h1>Set a new password</h1>
     <p className="muted">Choose a new password for your TREAN AI account.</p>
-    {!ready ? <p className="muted">Verifying your recovery link…</p> : !error || client ? <form onSubmit={submit}>
+    {!ready ? <p className="muted">Verifying your recovery link…</p> : !error ? <form onSubmit={submit}>
       <label htmlFor="password">New password</label>
       <input id="password" type="password" autoComplete="new-password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 8 characters"/>
       <label htmlFor="confirm">Confirm new password</label>
