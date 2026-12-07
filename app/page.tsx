@@ -37,7 +37,7 @@ function renderAssistantContent(raw:string){
     pre:({children})=>{
      const child=React.Children.toArray(children).find(React.isValidElement) as any;
      const codeClass=child?.props?.className||"";
-     const language=(codeClass.match(/language-([\\w+-]+)/)||[])[1]||"Code";
+     const language=(codeClass.match(/language-([\w+-]+)/)||[])[1]||"Code";
      const toPlainText=(value:any):string=>{
       if(value==null||typeof value==="boolean")return "";
       if(typeof value==="string"||typeof value==="number")return String(value);
@@ -64,7 +64,7 @@ function renderAssistantContent(raw:string){
       document.body.appendChild(area);area.select();
       try{document.execCommand("copy");}finally{document.body.removeChild(area);}
      };
-     return <div className="code-block"><div className="code-header"><span>{language}</span><button type="button" onClick={copyCode} disabled={!codeText}><Copy/> Copy code</button></div><pre><code className={codeClass}>{codeText}</code></pre></div>;
+     return <div className="code-block"><div className="code-header"><span>{language}</span><button type="button" onClick={copyCode} disabled={!codeText}><Copy/> Copy code</button></div><pre><code className={codeClass}>{child?.props?.children}</code></pre></div>;
     },
     code:({className,children,...props})=><code className={className} {...props}>{children}</code>,
     table:({children})=><div className="markdown-table-wrap"><table>{children}</table></div>,
