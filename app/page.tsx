@@ -43,12 +43,28 @@ function renderAssistantContent(raw:string){
       if(typeof value==="string"||typeof value==="number")return String(value);
       if(Array.isArray(value))return value.map(toPlainText).join("");
       if(React.isValidElement(value))return toPlainText((value.props as any).children);
+      if(typeof value==="object"){
+       if(typeof value.text==="string")return value.text;
+       if(typeof value.value==="string")return value.value;
+       if(value.content!==undefined)return toPlainText(value.content);
+       if(value.children!==undefined)return toPlainText(value.children);
+       if(value.props?.children!==undefined)return toPlainText(value.props.children);
+      }
       return "";
      };
-     // rehype-highlight can turn code children into nested React elements.
-     // String(children) produces "[object Object]" instead of the source code.
+     // Always render and copy the extracted source text, never React element objects.
      const codeText=toPlainText(child?.props?.children).replace(/\n$/,"");
-     return <div className="code-block"><div className="code-header"><span>{language}</span><button type="button" onClick={()=>navigator.clipboard?.writeText(codeText)}><Copy/> Copy code</button></div><pre>{children}</pre></div>;
+     const copyCode=async()=>{
+      try{
+       if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(codeText);return;}
+      }catch{}
+      const area=document.createElement("textarea");
+      area.value=codeText;area.setAttribute("readonly","");
+      area.style.position="fixed";area.style.opacity="0";
+      document.body.appendChild(area);area.select();
+      try{document.execCommand("copy");}finally{document.body.removeChild(area);}
+     };
+     return <div className="code-block"><div className="code-header"><span>{language}</span><button type="button" onClick={copyCode} disabled={!codeText}><Copy/> Copy code</button></div><pre><code className={codeClass}>{codeText}</code></pre></div>;
     },
     code:({className,children,...props})=><code className={className} {...props}>{children}</code>,
     table:({children})=><div className="markdown-table-wrap"><table>{children}</table></div>,
