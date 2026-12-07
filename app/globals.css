@@ -2743,3 +2743,41 @@ html, body { width:100%; max-width:100%; overflow-x:clip; }
   width: 16px;
   height: 16px;
 }
+
+
+/* TREAN AI syntax highlighting: readable, restrained ChatGPT-like code colors. */
+.chatgpt-response .code-block { background:#0f1016; border-color:#34313f; box-shadow:0 8px 26px rgba(0,0,0,.16); }
+.chatgpt-response .code-header { min-height:44px; padding:8px 13px; background:#191823; border-bottom-color:#302d3a; }
+.chatgpt-response .code-header > span { color:#b8b1c8; font-size:12px; font-weight:600; letter-spacing:.02em; }
+.chatgpt-response .code-header button { min-height:32px; padding:6px 10px; border:1px solid #3b3748; background:#242230; color:#e5e0ee; font-size:12px; }
+.chatgpt-response .code-header button:hover { background:#302b40; border-color:#665184; }
+.chatgpt-response .code-block pre { background:#101117; color:#e6e4ed; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; scrollbar-color:#514665 transparent; }
+.chatgpt-response .code-block pre code { display:block; min-width:max-content; color:inherit; }
+.chatgpt-response .code-block .hljs { display:block; color:#e6e4ed; background:transparent; }
+.chatgpt-response .code-block .hljs-comment,
+.chatgpt-response .code-block .hljs-quote { color:#858b9b; font-style:italic; }
+.chatgpt-response .code-block .hljs-keyword,
+.chatgpt-response .code-block .hljs-selector-tag,
+.chatgpt-response .code-block .hljs-literal,
+.chatgpt-response .code-block .hljs-type { color:#c5a0ff; }
+.chatgpt-response .code-block .hljs-string,
+.chatgpt-response .code-block .hljs-attr,
+.chatgpt-response .code-block .hljs-template-tag { color:#a6d6a4; }
+.chatgpt-response .code-block .hljs-number,
+.chatgpt-response .code-block .hljs-symbol,
+.chatgpt-response .code-block .hljs-bullet { color:#e8b77d; }
+.chatgpt-response .code-block .hljs-title,
+.chatgpt-response .code-block .hljs-title.function_,
+.chatgpt-response .code-block .hljs-function .hljs-title { color:#8ecbff; }
+.chatgpt-response .code-block .hljs-built_in,
+.chatgpt-response .code-block .hljs-variable,
+.chatgpt-response .code-block .hljs-params { color:#e2c58c; }
+.chatgpt-response .code-block .hljs-meta,
+.chatgpt-response .code-block .hljs-meta .hljs-string { color:#b8a0e8; }
+.chatgpt-response .code-block .hljs-operator,
+.chatgpt-response .code-block .hljs-punctuation { color:#c9c6d4; }
+@media(max-width:700px) {
+ .chatgpt-response .code-block { border-radius:12px; }
+ .chatgpt-response .code-block pre { font-size:12px; line-height:1.72; padding:13px 14px; }
+ .chatgpt-response .code-header { min-height:42px; }
+}
