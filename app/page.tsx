@@ -38,7 +38,16 @@ function renderAssistantContent(raw:string){
      const child=React.Children.toArray(children).find(React.isValidElement) as any;
      const codeClass=child?.props?.className||"";
      const language=(codeClass.match(/language-([\\w+-]+)/)||[])[1]||"Code";
-     const codeText=String(child?.props?.children??"").replace(/\n$/,"");
+     const toPlainText=(value:any):string=>{
+      if(value==null||typeof value==="boolean")return "";
+      if(typeof value==="string"||typeof value==="number")return String(value);
+      if(Array.isArray(value))return value.map(toPlainText).join("");
+      if(React.isValidElement(value))return toPlainText((value.props as any).children);
+      return "";
+     };
+     // rehype-highlight can turn code children into nested React elements.
+     // String(children) produces "[object Object]" instead of the source code.
+     const codeText=toPlainText(child?.props?.children).replace(/\n$/,"");
      return <div className="code-block"><div className="code-header"><span>{language}</span><button type="button" onClick={()=>navigator.clipboard?.writeText(codeText)}><Copy/> Copy code</button></div><pre>{children}</pre></div>;
     },
     code:({className,children,...props})=><code className={className} {...props}>{children}</code>,
