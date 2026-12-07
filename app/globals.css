@@ -2687,3 +2687,59 @@ html, body { width:100%; max-width:100%; overflow-x:clip; }
     height: 82px !important;
   }
 }
+
+
+/* Selected video context shown inside the TREAN chat composer */
+.video-context-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  margin: 0 0 10px;
+  border: 1px solid rgba(180, 132, 255, .34);
+  border-radius: 14px;
+  background: rgba(112, 64, 170, .16);
+  color: var(--foreground, #f5f1ff);
+}
+.video-context-chip > svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: #c49aff;
+}
+.video-context-chip > span {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+.video-context-chip b {
+  font-size: 12px;
+  font-weight: 650;
+}
+.video-context-chip small {
+  overflow: hidden;
+  color: var(--muted-foreground, #aaa1b8);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.video-context-chip button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #b9aec9;
+}
+.video-context-chip button svg {
+  width: 16px;
+  height: 16px;
+}
